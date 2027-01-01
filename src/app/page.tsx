@@ -1,7 +1,7 @@
 import Image from "next/image";
 import CatalogDemo from "./components/CatalogDemo";
 import Header from "./components/Header";
-import { experiments, jobs, person, projects, skills } from "@/data/site";
+import { experiments, jobs, leadership, person, projects, skills } from "@/data/site";
 
 const heading = "text-4xl font-bold tracking-tight md:text-5xl";
 
@@ -55,6 +55,14 @@ export default function Home() {
                 </li>
               ))}
             </ol>
+            <div className="grid gap-5 border-t border-line pt-10 md:grid-cols-[1fr_2fr] md:gap-12">
+              <h3 className="text-2xl font-bold tracking-tight">Leadership</h3>
+              <ul className="grid max-w-[42rem] content-start gap-4 text-lg leading-relaxed">
+                {leadership.map((point) => (
+                  <li key={point}><Highlighted text={point} /></li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 

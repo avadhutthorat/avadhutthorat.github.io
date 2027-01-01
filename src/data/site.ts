@@ -14,15 +14,17 @@ export const person = {
 export const jobs = [
   {
     company: "Fabric",
-    about: "SaaS platform for e-commerce merchants",
+    about: "Headless commerce platform whose customers have included GNC and Chico’s",
     title: "Software Development Engineer II",
     period: "Oct 2021 – Jul 2025",
     points: [
+      "Led frontend development of the product information (PIM) and order management (OMS) products with React and Next.js.",
       "Made large product lists respond to search **about 35% faster** with pagination, selective virtualization and React concurrent rendering.",
       "Led the move to a modern design system, which made UI development cycles **40% faster**.",
       "Set coding standards, CI pipelines and performance benchmarks that took Lighthouse scores **from 77 to over 90**.",
       "Designed schema-driven forms for catalog setup and data import, so customers could onboard and manage products **20% faster**.",
       "Built batch editing with background saves and a draft, pending and published workflow.",
+      "Built Node.js and Express APIs for inventory tracking, order status and user authentication.",
       "Added role-based UI rendering, Zod schema validation and one consistent system for error messages.",
     ],
   },
@@ -32,18 +34,21 @@ export const jobs = [
     title: "Web UI Developer",
     period: "Aug 2020 – Oct 2021",
     points: [
-      "Developed the security and account sub-applications for Openbank, covering savings, payroll and current accounts.",
-      "Built a shared set of UI components that cut development time **by 25%**.",
+      "Developed the security and account sub-applications for Openbank, Santander’s digital bank, covering savings, payroll and current accounts.",
+      "Built a shared set of UI components that cut development time **by 25%**, following design system and accessibility guidelines.",
+      "Built a proof-of-concept authentication service in Node.js, with sign-up, login, password reset and JWT-protected routes.",
     ],
   },
   {
     company: "Optymyze",
-    about: "Sales performance management SaaS",
+    about: "No-code platform for sales commissions, quotas and territories",
     title: "Front End Developer",
     period: "Jun 2019 – Aug 2020",
     points: [
       "Migrated legacy JavaServer Faces features to React.",
       "Developed reusable React components that raised code reuse across teams **by 30%**.",
+      "Set up CI/CD pipelines with GitHub Actions.",
+      "Ran Node.js proofs of concept to test whether new backend features were feasible.",
     ],
   },
   {
@@ -51,8 +56,17 @@ export const jobs = [
     about: "Global IT services, R&D division",
     title: "Software Engineer",
     period: "Feb 2017 – May 2019",
-    points: ["Developed R&D solutions for internal platforms with JavaScript and React."],
+    points: [
+      "Developed R&D solutions for next-generation internal platforms with JavaScript and React.",
+      "Built responsive web applications with React and Redux, styled with Sass and CSS-in-JS.",
+      "Worked directly with clients to gather requirements.",
+    ],
   },
+];
+
+export const leadership = [
+  "Ran frontend architecture reviews across teams, which reduced defects **by 25%**.",
+  "Mentored junior developers and led knowledge-sharing sessions on React and performance.",
 ];
 
 export const projects = [
