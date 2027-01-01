@@ -1,5 +1,5 @@
 import Image from "next/image";
-import CatalogDemo from "./components/CatalogDemo";
+import AgentDemo from "./components/AgentDemo";
 import Header from "./components/Header";
 import { api, experiments, jobs, leadership, person, projects, skills } from "@/data/site";
 
@@ -33,7 +33,7 @@ export default function Home() {
               <a href={person.resume} download className="btn border border-control hover:bg-surface">Download resume</a>
             </div>
           </div>
-          <CatalogDemo />
+          <AgentDemo />
         </section>
 
         <section id="work" className="border-t border-line py-20 md:py-28">

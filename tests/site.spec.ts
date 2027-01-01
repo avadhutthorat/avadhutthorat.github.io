@@ -34,29 +34,69 @@ test("every section link has a target and the resume downloads", async ({ page, 
   expect((await resume.body()).subarray(0, 5).toString()).toBe("%PDF-");
 });
 
-test("catalog searches all products but renders only a few rows", async ({ page }) => {
+test("agent changes nothing until a person approves, and can be undone", async ({ page }) => {
   await page.goto("/");
   const demo = page.locator("#demo");
-  await expect(demo.getByRole("status")).toHaveText("10,000 matches");
-  expect(await demo.getByRole("listitem").count()).toBeLessThan(20);
+  const status = demo.getByRole("status");
+  const ask = async (text: string) => {
+    await demo.getByRole("textbox").fill(text);
+    await demo.getByRole("button", { name: "Ask", exact: true }).click();
+    await expect(demo.getByText(`“${text}”`)).toBeVisible();
+  };
+  const count = async (text: string) => {
+    await ask(text);
+    await expect(status).toHaveText(/found\. Nothing was changed/);
+    return Number((await status.innerText()).match(/[\d,]+/)![0].replace(",", ""));
+  };
 
-  await demo.getByRole("region").evaluate((el) => el.scrollTo(0, el.scrollHeight));
-  await expect(demo.getByRole("button", { name: /^AT-10000/ })).toBeVisible();
+  const drafts = await count("How many linen drafts are there?");
+  expect(drafts).toBeGreaterThan(0);
 
-  await demo.getByRole("searchbox").fill("linen navy");
-  await expect(demo.getByRole("status")).not.toHaveText("10,000 matches");
-  for (const row of await demo.getByRole("listitem").all()) await expect(row).toContainText(/Linen .*, Navy/);
+  await ask("Publish all linen drafts");
+  await demo.getByRole("button", { name: "Reject" }).click();
+  await expect(status).toHaveText("Rejected. Nothing was changed.");
+  expect(await count("Count linen drafts")).toBe(drafts);
 
-  await demo.getByRole("searchbox").fill("zzz");
-  await demo.getByRole("button", { name: "Clear search" }).click();
-  await expect(demo.getByRole("status")).toHaveText("10,000 matches");
+  await ask("Publish all linen drafts");
+  await demo.getByRole("button", { name: "Approve" }).click();
+  await expect(status).toBeFocused();
+  expect(await count("Count linen drafts")).toBe(0);
+
+  await ask("Move linen shirts to draft");
+  await demo.getByRole("button", { name: "Approve" }).click();
+  await demo.getByRole("button", { name: "Undo" }).click();
+  await expect(status).toHaveText(/Waiting for your approval/);
+  expect(await count("Count linen drafts")).toBe(0);
 });
 
-test("product status can be changed", async ({ page }) => {
+test("agent refuses work it has no tool for", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "AT-00001: Draft" }).click();
-  await expect(page.getByRole("button", { name: "AT-00001: Pending" })).toBeVisible();
+  await page.getByRole("button", { name: "Delete every wool scarf" }).click();
+  await expect(page.locator("#demo").getByRole("status")).toContainText("I have no tool for that");
+  await expect(page.getByRole("button", { name: "Approve" })).toHaveCount(0);
 });
+
+for (const [name, reply, planner] of [
+  ["uses a valid plan from the on-device model", '{"action":"count","item":"Scarf"}', "on-device AI model"],
+  ["ignores an invalid plan from the on-device model", '{"action":"update","item":"Everything","to":"Gone"}', "built-in rules"],
+]) {
+  test(name, async ({ page }) => {
+    await page.addInitScript((text) => {
+      Object.defineProperty(window, "LanguageModel", {
+        value: {
+          availability: async () => "available",
+          create: async () => ({ prompt: async () => text, destroy() {} }),
+        },
+      });
+    }, reply);
+    await page.goto("/");
+    const demo = page.locator("#demo");
+    await demo.getByRole("textbox").fill("How many scarves do we have?");
+    await demo.getByRole("button", { name: "Ask", exact: true }).click();
+    await expect(demo.getByRole("status")).toHaveText(/found\. Nothing was changed/);
+    await expect(demo).toContainText(`Planned by ${planner === "built-in rules" ? "" : "your browser’s "}${planner}`);
+  });
+}
 
 test("theme choice survives a reload", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
