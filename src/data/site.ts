@@ -13,6 +13,20 @@ export const person = {
 
 export const jobs = [
   {
+    company: "FunnelStory AI",
+    about: "AI-powered customer intelligence platform",
+    title: "Senior UI Engineer",
+    period: "Nov 2025 – Present",
+    points: [
+      "Built a **visual workflow builder for AI agents** in React and TypeScript, where users connect triggers, conditions and actions on a canvas.",
+      "Built **REST endpoints and tuned PostgreSQL queries** in the Go backend.",
+      "Delivered the frontend for Outcome Agents, from agent setup and account selection to impact reports.",
+      "Built settings for managing LLMs, including model selection, parameter tuning and prompt configuration.",
+      "Improved app performance by lazy-loading heavy UI, memoizing charts and virtualizing large tables.",
+      "Standardized the MUI and Tailwind design system with shared page layouts, accessible controls and lint rules.",
+    ],
+  },
+  {
     company: "Fabric",
     about: "Headless commerce platform whose customers have included GNC and Chico’s",
     title: "Software Development Engineer II",
@@ -53,13 +67,11 @@ export const jobs = [
   },
   {
     company: "Atos",
-    about: "Global IT services, R&D division",
+    about: "Global IT services and consulting",
     title: "Software Engineer",
     period: "Feb 2017 – May 2019",
     points: [
-      "Developed R&D solutions for next-generation internal platforms with JavaScript and React.",
-      "Built responsive web applications with React and Redux, styled with Sass and CSS-in-JS.",
-      "Worked directly with clients to gather requirements.",
+      "Supported enterprise integrations on the webMethods platform.",
     ],
   },
 ];
@@ -143,7 +155,7 @@ export const experiments = [
 
 export const skills = [
   ["Frontend", "JavaScript, TypeScript, React, Next.js, Redux, React Query, HTML, CSS, Tailwind"],
-  ["Backend", "Node.js, Express, REST APIs, JWT authentication, PostgreSQL, MongoDB, Socket.IO, Python"],
+  ["Backend", "Node.js, Express, Go, REST APIs, JWT authentication, PostgreSQL, MongoDB, Socket.IO, Python"],
   ["Architecture", "Micro-frontends, design systems, performance, accessibility (WCAG 2.1)"],
   ["Testing", "Cypress, React Testing Library, Jest"],
   ["Tooling", "Git, CI/CD, Webpack, Vite, Docker, AWS S3 and CloudFront"],
