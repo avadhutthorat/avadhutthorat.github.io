@@ -2,7 +2,7 @@
 
 export const person = {
   name: "Avadhut Thorat",
-  role: "Senior Frontend Engineer",
+  role: "Full Stack Developer",
   url: "https://avadhutthorat.github.io",
   email: "avadhutthorat40@gmail.com",
   resume: "/avadhut-resume.pdf",
@@ -19,12 +19,12 @@ export const jobs = [
     period: "Oct 2021 – Jul 2025",
     points: [
       "Led frontend development of the product information (PIM) and order management (OMS) products with React and Next.js.",
+      "Built **REST APIs in Node.js and Express** for product management, order processing, inventory tracking and user authentication.",
       "Made large product lists respond to search **about 35% faster** with pagination, selective virtualization and React concurrent rendering.",
       "Led the move to a modern design system, which made UI development cycles **40% faster**.",
       "Set coding standards, CI pipelines and performance benchmarks that took Lighthouse scores **from 77 to over 90**.",
       "Designed schema-driven forms for catalog setup and data import, so customers could onboard and manage products **20% faster**.",
       "Built batch editing with background saves and a draft, pending and published workflow.",
-      "Built Node.js and Express APIs for inventory tracking, order status and user authentication.",
       "Added role-based UI rendering, Zod schema validation and one consistent system for error messages.",
     ],
   },
@@ -36,7 +36,7 @@ export const jobs = [
     points: [
       "Developed the security and account sub-applications for Openbank, Santander’s digital bank, covering savings, payroll and current accounts.",
       "Built a shared set of UI components that cut development time **by 25%**, following design system and accessibility guidelines.",
-      "Built a proof-of-concept authentication service in Node.js, with sign-up, login, password reset and JWT-protected routes.",
+      "Built a proof-of-concept **authentication service in Node.js and Express**, with bcrypt password hashing, password reset and JWT-protected routes.",
     ],
   },
   {
@@ -69,6 +69,27 @@ export const leadership = [
   "Mentored junior developers and led knowledge-sharing sessions on React and performance.",
 ];
 
+export const api = {
+  title: "BookStore API",
+  description:
+    "A REST API for publishing and managing books. Authors sign in, upload a cover and a PDF, and can only edit books they own.",
+  details: [
+    "JWT authentication with bcrypt-hashed passwords",
+    "Request validation with Joi and one central error handler",
+    "File uploads through Multer to Cloudinary",
+  ],
+  stack: "Node.js, Express, TypeScript, MongoDB",
+  code: "https://github.com/avadhutthorat/BookStore",
+  routes: [
+    ["POST", "/api/v1/users/register"],
+    ["POST", "/api/v1/users/login"],
+    ["GET", "/api/v1/books"],
+    ["POST", "/api/v1/books/create"],
+    ["PATCH", "/api/v1/books/:bookId"],
+    ["DELETE", "/api/v1/books/:bookId"],
+  ],
+};
+
 export const projects = [
   {
     title: "Text Generator",
@@ -94,6 +115,16 @@ export const projects = [
 
 export const experiments = [
   {
+    title: "Express and Postgres API",
+    description: "A layered CRUD API with parameterized SQL, a database trigger and Joi validation",
+    href: "https://github.com/avadhutthorat/express-postgres-crud",
+  },
+  {
+    title: "Real-time chat",
+    description: "Live messaging over WebSockets with Express and Socket.IO",
+    href: "https://github.com/avadhutthorat/Chat-App",
+  },
+  {
     title: "Star rating",
     description: "A rating component in React",
     href: "https://ts9x68.csb.app/",
@@ -108,17 +139,12 @@ export const experiments = [
     description: "Page caching with a service worker",
     href: "https://github.com/avadhutthorat/offline-sw-site",
   },
-  {
-    title: "Express and Postgres API",
-    description: "A CRUD API with Joi validation",
-    href: "https://github.com/avadhutthorat/express-postgres-crud",
-  },
 ];
 
 export const skills = [
   ["Frontend", "JavaScript, TypeScript, React, Next.js, Redux, React Query, HTML, CSS, Tailwind"],
+  ["Backend", "Node.js, Express, REST APIs, JWT authentication, PostgreSQL, MongoDB, Socket.IO, Python"],
   ["Architecture", "Micro-frontends, design systems, performance, accessibility (WCAG 2.1)"],
   ["Testing", "Cypress, React Testing Library, Jest"],
-  ["Backend", "Node.js, Express, Python, REST APIs, PostgreSQL"],
   ["Tooling", "Git, CI/CD, Webpack, Vite, Docker, AWS S3 and CloudFront"],
 ] as const;

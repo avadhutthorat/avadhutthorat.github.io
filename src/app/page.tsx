@@ -1,7 +1,7 @@
 import Image from "next/image";
 import CatalogDemo from "./components/CatalogDemo";
 import Header from "./components/Header";
-import { experiments, jobs, leadership, person, projects, skills } from "@/data/site";
+import { api, experiments, jobs, leadership, person, projects, skills } from "@/data/site";
 
 const heading = "text-4xl font-bold tracking-tight md:text-5xl";
 
@@ -21,11 +21,12 @@ export default function Home() {
         <section className="shell grid items-center gap-12 py-14 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-20">
           <div>
             <h1 className="text-[clamp(2.6rem,1.6rem+4vw,4.5rem)] leading-[1.02] font-bold tracking-[-0.035em]">
-              I build interfaces that stay fast at 10,000 rows.
+              I build fast web apps, from interface to API.
             </h1>
             <p className="mt-7 max-w-[34rem] text-lg leading-relaxed text-muted md:text-xl">
-              I&apos;m Avadhut Thorat, a senior frontend engineer with 7+ years of experience in
-              React, TypeScript and design systems.
+              I&apos;m Avadhut Thorat, a full stack developer with 7+ years of experience. I work with
+              React and TypeScript on the frontend, and Node.js, Express and PostgreSQL on the
+              backend.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <a href="#contact" className="btn bg-marigold text-petrol hover:bg-[#ffc94d]">Get in touch</a>
@@ -69,7 +70,26 @@ export default function Home() {
         <section id="projects" className="border-t border-line bg-surface py-20 md:py-28">
           <div className="shell">
             <h2 className={heading}>Projects</h2>
-            <div className="mt-12 grid gap-12 md:grid-cols-2">
+            <article className="mt-12 grid items-center gap-8 md:grid-cols-2 md:gap-12">
+              <div>
+                <h3 className="text-2xl font-bold tracking-tight">{api.title}</h3>
+                <p className="mt-2 text-lg leading-relaxed">{api.description}</p>
+                <ul className="mt-4 grid list-disc gap-2 pl-5 text-lg marker:text-control">
+                  {api.details.map((detail) => <li key={detail}>{detail}</li>)}
+                </ul>
+                <p className="mt-4 text-muted">{api.stack}</p>
+                <p className="mt-4"><a className="link inline-block py-2" href={api.code} aria-label={`View code: ${api.title}`}>View code</a></p>
+              </div>
+              <ul aria-label={`${api.title} routes`} className="rounded-2xl border border-line bg-bg px-4 py-2 font-mono text-[0.8rem] sm:px-6 sm:text-base">
+                {api.routes.map(([method, path]) => (
+                  <li key={method + path} className="flex gap-4 border-b border-line py-3 last:border-0">
+                    <span className="w-16 shrink-0 font-bold">{method}</span>
+                    <span className="min-w-0 break-words">{path}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+            <div className="mt-16 grid gap-12 md:grid-cols-2">
               {projects.map((project) => (
                 <article key={project.title}>
                   <div className="flex aspect-[3/2] items-center justify-center overflow-hidden rounded-2xl border border-line bg-bg p-6">

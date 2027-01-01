@@ -7,7 +7,7 @@ const schibsted = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-schi
 
 const title = `${person.name}, ${person.role}`;
 const description =
-  "Senior frontend engineer with 7+ years in React and TypeScript, working on design systems, fast data-heavy interfaces and accessible web apps.";
+  "Full stack developer with 7+ years of experience in React, TypeScript and Node.js, building fast interfaces and the APIs behind them.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(person.url),

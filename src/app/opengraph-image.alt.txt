@@ -1,1 +1,1 @@
-Avadhut Thorat's portfolio: I build interfaces that stay fast at 10,000 rows.
+Avadhut Thorat's portfolio: I build fast web apps, from interface to API.
